@@ -117,11 +117,35 @@ void setup() {
   
   // ==================== SENSORS INIT ====================
   I2C_Sensors.begin(SENSOR_SDA, SENSOR_SCL);
+  
+  Serial.print("AHT20 tekshirilmoqda... ");
   if (!aht.begin(&I2C_Sensors)) {
     Serial.println("AHT20 topilmadi!");
+  } else {
+    Serial.println("OK!");
   }
-  if (!bmp.begin(0x76, &I2C_Sensors)) {
-    Serial.println("BMP280 topilmadi!");
+  
+  Serial.print("BMP280 tekshirilmoqda... ");
+  // BMP280 kutubxonasi yangi versiyada I2C ni boshqacha qabul qiladi
+  unsigned bmpStatus = bmp.begin(0x76);
+  if (!bmpStatus) {
+    Serial.println("0x76 da topilmadi!");
+    bmpStatus = bmp.begin(0x77);
+    if (!bmpStatus) {
+      Serial.println("0x77 da ham topilmadi!");
+    } else {
+      Serial.println("0x77 da topildi!");
+    }
+  } else {
+    Serial.println("0x76 da topildi!");
+  }
+  
+  if (bmpStatus) {
+    bmp.setSampling(Adafruit_BMP280::MODE_NORMAL,
+                    Adafruit_BMP280::SAMPLING_X2,
+                    Adafruit_BMP280::SAMPLING_X16,
+                    Adafruit_BMP280::FILTER_X16,
+                    Adafruit_BMP280::STANDBY_MS_500);
   }
   
   // ==================== WIFI CONNECTION ====================
@@ -359,9 +383,25 @@ void drawEyes(int leftX, int leftY, int rightX, int rightY, bool leftOpen, bool 
 
 void drawMouth(int x, int y, int radius, bool happy) {
   if (happy) {
-    display.drawArc(x + radius, y, radius, 2, 0, 180, SH110X_WHITE);
+    // Kulib turgan og'iz (yarim doira yuqoriga)
+    for (int i = 0; i <= 180; i += 10) {
+      float angle = i * 3.14159 / 180.0;
+      int x1 = x + radius + radius * cos(angle);
+      int y1 = y - radius * sin(angle);
+      int x2 = x + radius + radius * cos((i + 10) * 3.14159 / 180.0);
+      int y2 = y - radius * sin((i + 10) * 3.14159 / 180.0);
+      display.drawLine(x1, y1, x2, y2, SH110X_WHITE);
+    }
   } else {
-    display.drawArc(x + radius, y - radius, radius, 2, 180, 360, SH110X_WHITE);
+    // Qayg'uli og'iz (yarim doira pastga)
+    for (int i = 0; i <= 180; i += 10) {
+      float angle = i * 3.14159 / 180.0;
+      int x1 = x + radius + radius * cos(angle);
+      int y1 = y + radius + radius * sin(angle);
+      int x2 = x + radius + radius * cos((i + 10) * 3.14159 / 180.0);
+      int y2 = y + radius + radius * sin((i + 10) * 3.14159 / 180.0);
+      display.drawLine(x1, y1, x2, y2, SH110X_WHITE);
+    }
   }
 }
 
@@ -602,15 +642,15 @@ void handleNewMessages(int numNewMessages) {
 }
 
 // ==================== TONE FUNCTION for ESP32 ====================
+// ESP32 Arduino Core 3.0+ uchun yangilangan tone funksiyasi
 void tone(uint8_t pin, unsigned int frequency, unsigned long duration) {
-  ledcSetup(0, frequency, 8);
-  ledcAttachPin(pin, 0);
-  ledcWriteTone(0, frequency);
+  ledcAttach(pin, frequency, 8);
+  ledcWriteTone(pin, frequency);
   delay(duration);
-  ledcWriteTone(0, 0);
+  ledcWriteTone(pin, 0);
 }
 
 void noTone(uint8_t pin) {
-  ledcWriteTone(0, 0);
-  ledcDetachPin(pin);
+  ledcWriteTone(pin, 0);
+  ledcDetach(pin);
 }
