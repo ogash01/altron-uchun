@@ -1,0 +1,82 @@
+╔═══════════════════════════════════════════════════════════════════════╗
+║                    LUSY ROBOTCHA - ULANISH SXEMASI                    ║
+║                         ESP32 DevKit V1                               ║
+╚═══════════════════════════════════════════════════════════════════════╝
+
+📌 OLED DISPLEY (1.3" IIC SH1106/SH1107)
+┌─────────────┬──────────────┬────────────────────────────┐
+│  OLED Pin   │  ESP32 Pin   │      Tavsif                │
+├─────────────┼──────────────┼────────────────────────────┤
+│    SDA      │   GPIO 21    │  I2C Ma'lumot liniyasi     │
+│    SCL      │   GPIO 22    │  I2C Soat liniyasi         │
+│    VCC      │    3.3V      │  Quvvat                    │
+│    GND      │    GND       │  Yer                       │
+└─────────────┴──────────────┴────────────────────────────┘
+
+📌 TOUCH SENSOR (Capacitive Touch)
+┌─────────────┬──────────────┬────────────────────────────┐
+│ Sensor Pin  │  ESP32 Pin   │      Tavsif                │
+├─────────────┼──────────────┼────────────────────────────┤
+│    OUT      │   GPIO 4     │  Signal chizig'i           │
+│    VCC      │    3.3V      │  Quvvat                    │
+│    GND      │    GND       │  Yer                       │
+└─────────────┴──────────────┴────────────────────────────┘
+
+📌 SG90 SERVO MOTOR (Bosh harakati)
+┌─────────────┬──────────────┬────────────────────────────┐
+│ Servo Pin   │  ESP32 Pin   │      Tavsif                │
+├─────────────┼──────────────┼────────────────────────────┤
+│   Signal    │   GPIO 15    │  PWM signal                │
+│    VCC      │     5V       │  Quvvat (tashqi 5V)        │
+│    GND      │    GND       │  Yer                       │
+└─────────────┴──────────────┴────────────────────────────┘
+⚠️ ESLATMA: Servo uchun tashqi 5V quvvat manbai tavsiya etiladi
+
+📌 BUZZER (Passive Buzzer)
+┌─────────────┬──────────────┬────────────────────────────┐
+│ Buzzer Pin  │  ESP32 Pin   │      Tavsif                │
+├─────────────┼──────────────┼────────────────────────────┤
+│  Positive   │   GPIO 5     │  Signal chizig'i           │
+│  Negative   │    GND       │  Yer                       │
+└─────────────┴──────────────┴────────────────────────────┘
+
+📌 AHT20 + BMP280 SENSOR (Harorat, Namlik, Bosim)
+┌─────────────┬──────────────┬────────────────────────────┐
+│ Sensor Pin  │  ESP32 Pin   │      Tavsif                │
+├─────────────┼──────────────┼────────────────────────────┤
+│    SDA      │   GPIO 19    │  I2C Ma'lumot (Wire1)      │
+│    SCL      │   GPIO 18    │  I2C Soat (Wire1)          │
+│    VCC      │    3.3V      │  Quvvat                    │
+│    GND      │    GND       │  Yer                       │
+└─────────────┴──────────────┴────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════
+
+🔌 QUVVAT MANBAI:
+   • ESP32: USB orqali 5V yoki VIN piniga 5-12V
+   • Servo motor: Tashqi 5V adapter (1A+) tavsiya etiladi
+   • Barcha GND pinlar birlashtirilishi kerak
+
+🎯 TEXNIK XUSUSIYATLAR:
+   • ESP32 DevKit V1: WiFi + Bluetooth
+   • OLED: 128x64 piksel, I2C interfeys
+   • Touch: Sig'im o'lchash sensori
+   • Servo: 0-180°, 20° o'ngga/chapga harakat
+   • AHT20: Harorat va namlik o'lchash
+   • BMP280: Atmosfera bosimini o'lchash
+
+═══════════════════════════════════════════════════════════════════════
+
+📝 I2C MANZILLAR:
+   • OLED (SH1106/SH1107): 0x3C
+   • BMP280: 0x76 yoki 0x77
+   • AHT20: 0x38
+
+⚡ PIN ISHLATILINISHI:
+   ✓ GPIO 21, 22 - I2C Bus 0 (OLED)
+   ✓ GPIO 19, 18 - I2C Bus 1 (Sensorlar)
+   ✓ GPIO 4  - Touch sensor
+   ✓ GPIO 15 - Servo PWM
+   ✓ GPIO 5  - Buzzer PWM
+
+═══════════════════════════════════════════════════════════════════════
